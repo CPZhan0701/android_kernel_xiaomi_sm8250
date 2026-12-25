@@ -117,5 +117,5 @@ jobs:
       uses: actions/upload-artifact@v7
       with:
         name: HanKernel-${{ github.event.inputs.device }}-${{ github.event.inputs.target_os }}-${{ github.event.inputs.variant }}-${{ github.run_id }}
-        path: JopvanPorts-Kernel_*.zip
+        path: Han-Kernel_*.zip
         compression-level: 0 # 已经被 zip 压缩过，无需再二次压缩
