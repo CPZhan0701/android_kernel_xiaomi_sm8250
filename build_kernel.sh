@@ -240,7 +240,7 @@ build_target() {
     # 1. Baseband-guard configuration (Always applied)
     echo "[*] Injecting Baseband-guard configuration..."
     scripts/config --file "${OUT_DIR}/.config" -e BBG \
-        --set-str LOCALVERSION "-JopvanPorts-Xiaomi10" \
+        --set-str LOCALVERSION "-Han-Xiaomi10Ultra" \
         -d LOCALVERSION_AUTO \
         -e OPLUS_FEATURE_HANS \
         -e OPLUS_FEATURE_FRAME_BOOST \
@@ -250,7 +250,7 @@ build_target() {
     if [ "$ENABLE_OC" -eq 1 ]; then
         echo "[*] Marking kernel release: -Overclocked"
         scripts/config --file "${OUT_DIR}/.config" \
-            --set-str LOCALVERSION "-JopvanPorts-Xiaomi10-Overclocked"
+            --set-str LOCALVERSION "-Han-Xiaomi10Ultra-Overclocked"
     fi
 
     # 2. KernelSU configurations
@@ -353,7 +353,7 @@ build_target() {
         if [ "$ENABLE_OC" -eq 1 ]; then
             OC_ZIP_STR="Overclocked_"
         fi
-        local ZIP_FILENAME="JopvanPorts-Kernel_${OS_UPPER}_${OC_ZIP_STR}${DEVICE_NAME}_${KSU_ZIP_STR}_$(date +'%Y%m%d_%H%M%S')_anykernel3_${GIT_COMMIT_ID}.zip"
+        local ZIP_FILENAME="Han-Kernel_${OS_UPPER}_${OC_ZIP_STR}${DEVICE_NAME}_${KSU_ZIP_STR}_$(date +'%Y%m%d_%H%M%S')_anykernel3_${GIT_COMMIT_ID}.zip"
         
         echo "[*] Zipping $ZIP_FILENAME ..."
         pushd anykernel > /dev/null
